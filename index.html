@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>国債と銀行預金、どっちが増える？</title>
+<meta name="description" content="個人向け国債と銀行預金、どちらがお金が増えるかを計算式つきで比べたページ。2026年8月時点。">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="国債と銀行預金、どっちが増える？">
+<meta property="og:description" content="個人向け国債と銀行預金、どちらがお金が増えるかを計算式つきで比べたページ。">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='14' fill='%2314595e'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23ffffff' font-family='serif'%3E%E5%86%86%3C/text%3E%3C/svg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; min-height: 100vh; }
+  img, svg { max-width: 100%; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<style>
+  :root {
+    --paper:        #f4f6f3;
+    --paper-card:   #ffffff;
+    --ink:          #1b2320;
+    --ink-soft:     #4e5c57;
+    --ink-faint:    #7d8b85;
+    --rule:         #ccd6d0;
+    --rule-strong:  #9fb0a8;
+    --bond:         #14595e;
+    --bond-soft:    #d3e4e3;
+    --bank:         #94a5ad;
+    --bank-soft:    #dfe6e9;
+    --seal:         #bb3f2b;
+    --seal-soft:    #f5e0da;
+    --warn-bg:      #fdf6e6;
+    --warn-rule:    #d9b968;
+
+    --serif: "Yu Mincho", "YuMincho", "Hiragino Mincho ProN", "MS PMincho", serif;
+    --sans: "Hiragino Kaku Gothic ProN", "Yu Gothic", "YuGothic", "Meiryo", system-ui, sans-serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper:        #121715;
+      --paper-card:   #1a211e;
+      --ink:          #e7ece9;
+      --ink-soft:     #a9b6b1;
+      --ink-faint:    #7d8b85;
+      --rule:         #2c3733;
+      --rule-strong:  #47564f;
+      --bond:         #58b5b0;
+      --bond-soft:    #1d3a3a;
+      --bank:         #7a8b93;
+      --bank-soft:    #262f33;
+      --seal:         #e07a63;
+      --seal-soft:    #3a221c;
+      --warn-bg:      #241f13;
+      --warn-rule:    #7a6532;
+    }
+  }
+  :root[data-theme="dark"] {
+      --paper:        #121715;
+      --paper-card:   #1a211e;
+      --ink:          #e7ece9;
+      --ink-soft:     #a9b6b1;
+      --ink-faint:    #7d8b85;
+      --rule:         #2c3733;
+      --rule-strong:  #47564f;
+      --bond:         #58b5b0;
+      --bond-soft:    #1d3a3a;
+      --bank:         #7a8b93;
+      --bank-soft:    #262f33;
+      --seal:         #e07a63;
+      --seal-soft:    #3a221c;
+      --warn-bg:      #241f13;
+      --warn-rule:    #7a6532;
+  }
+  :root[data-theme="light"] {
+      --paper:        #f4f6f3;
+      --paper-card:   #ffffff;
+      --ink:          #1b2320;
+      --ink-soft:     #4e5c57;
+      --ink-faint:    #7d8b85;
+      --rule:         #ccd6d0;
+      --rule-strong:  #9fb0a8;
+      --bond:         #14595e;
+      --bond-soft:    #d3e4e3;
+      --bank:         #94a5ad;
+      --bank-soft:    #dfe6e9;
+      --seal:         #bb3f2b;
+      --seal-soft:    #f5e0da;
+      --warn-bg:      #fdf6e6;
+      --warn-rule:    #d9b968;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.85;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  .wrap {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 3.25rem;
+  }
+
+  /* ---------- masthead ---------- */
+  .masthead { display: flex; flex-direction: column; gap: .9rem; }
+  .stamp {
+    align-self: flex-start;
+    font-size: .78rem; letter-spacing: .18em; font-weight: 700;
+    color: var(--seal);
+    border: 1.5px solid var(--seal);
+    border-radius: 2px;
+    padding: .25rem .6rem;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(1.75rem, 6.2vw, 2.5rem);
+    line-height: 1.35;
+    font-weight: 600;
+    letter-spacing: .01em;
+    text-wrap: balance;
+    margin: 0;
+  }
+  .lede { color: var(--ink-soft); font-size: 1rem; margin: 0; }
+  .asof { font-size: .82rem; color: var(--ink-faint); letter-spacing: .04em; }
+
+  /* ---------- section ---------- */
+  section { display: flex; flex-direction: column; gap: 1.25rem; }
+  h2 {
+    font-family: var(--serif);
+    font-size: 1.4rem; font-weight: 600; line-height: 1.5;
+    margin: 0; padding-bottom: .6rem;
+    border-bottom: 2px solid var(--rule-strong);
+    text-wrap: balance;
+  }
+  h3 {
+    font-size: 1rem; font-weight: 700; margin: 0;
+    color: var(--ink);
+  }
+  p { margin: 0; }
+  .note { font-size: .9rem; color: var(--ink-soft); }
+
+  /* ---------- basics cards ---------- */
+  .basics { display: grid; gap: .9rem; grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .basics { grid-template-columns: repeat(3, 1fr); } }
+  .basic {
+    background: var(--paper-card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--bond);
+    padding: 1.1rem 1.1rem 1.25rem;
+    display: flex; flex-direction: column; gap: .45rem;
+  }
+  .basic .k { font-size: .74rem; letter-spacing: .16em; color: var(--ink-faint); font-weight: 700; }
+  .basic .t { font-size: 1.08rem; font-weight: 700; line-height: 1.5; }
+  .basic .d { font-size: .9rem; color: var(--ink-soft); line-height: 1.7; }
+
+  /* ---------- bar chart ---------- */
+  .chart { display: flex; flex-direction: column; gap: 1.1rem; }
+  .bar-row { display: flex; flex-direction: column; gap: .3rem; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .bar-name { font-size: .95rem; font-weight: 700; }
+  .bar-name .rate { font-weight: 400; color: var(--ink-faint); font-size: .85rem; margin-left: .35rem; }
+  .bar-val {
+    font-variant-numeric: tabular-nums;
+    font-size: 1.05rem; font-weight: 700; white-space: nowrap;
+  }
+  .bar-track { height: 26px; background: var(--bank-soft); }
+  .bar-fill { height: 100%; display: block; }
+  .bar-fill.bank { background: var(--bank); }
+  .bar-fill.bond { background: var(--bond); }
+  .bar-fill.nisa {
+    background: repeating-linear-gradient(135deg, var(--seal) 0 9px, color-mix(in srgb, var(--seal) 72%, transparent) 9px 18px);
+  }
+  .bar-row.hero .bar-val { color: var(--seal); font-size: 1.2rem; }
+  .calc {
+    font-size: .8rem; line-height: 1.7; color: var(--ink-faint);
+    font-variant-numeric: tabular-nums; letter-spacing: .01em;
+    margin-top: .15rem;
+  }
+  .calc b { color: var(--ink-soft); font-weight: 700; }
+  .calc .op { color: var(--rule-strong); padding: 0 .1em; }
+  .callout .calc { color: var(--ink-soft); }
+  .callout .calc .op { color: var(--ink-faint); }
+  .calc-steps { display: flex; flex-direction: column; gap: .1rem; }
+  .rule-box {
+    border: 1px dashed var(--rule-strong);
+    background: var(--paper-card);
+    padding: .9rem 1rem;
+    font-size: .88rem; line-height: 1.8;
+    font-variant-numeric: tabular-nums;
+  }
+  .rule-box .hd { font-weight: 700; font-size: .74rem; letter-spacing: .16em; color: var(--ink-faint); display: block; margin-bottom: .35rem; }
+  .rule-box b { color: var(--bond); }
+  .legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .82rem; color: var(--ink-soft); }
+  .legend span { display: inline-flex; align-items: center; gap: .4rem; }
+  .swatch { width: 1rem; height: .7rem; display: inline-block; }
+  .swatch.bank { background: var(--bank); }
+  .swatch.bond { background: var(--bond); }
+  .swatch.nisa { background: repeating-linear-gradient(135deg, var(--seal) 0 5px, color-mix(in srgb, var(--seal) 72%, transparent) 5px 10px); }
+
+  /* ---------- tables ---------- */
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table {
+    width: 100%; border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    font-size: .93rem;
+    min-width: 30rem;
+  }
+  caption {
+    text-align: left; font-weight: 700; font-size: .95rem;
+    padding-bottom: .55rem; color: var(--ink);
+  }
+  caption .sub { font-weight: 400; color: var(--ink-faint); font-size: .85rem; }
+  th, td { padding: .6rem .5rem; text-align: right; border-bottom: 1px solid var(--rule); }
+  thead th { font-size: .8rem; color: var(--ink-faint); letter-spacing: .06em; border-bottom: 1.5px solid var(--rule-strong); font-weight: 700; }
+  th[scope="row"] { text-align: left; font-weight: 500; white-space: nowrap; }
+  tr.is-bond th[scope="row"], tr.is-bond td { font-weight: 700; color: var(--bond); }
+  tr.is-nisa th[scope="row"], tr.is-nisa td { font-weight: 700; color: var(--seal); }
+  tr.is-nisa { background: var(--seal-soft); }
+  .swipe { font-size: .78rem; color: var(--ink-faint); }
+  @media (min-width: 34rem) { .swipe { display: none; } }
+
+  /* ---------- 0.66 diagram ---------- */
+  .cut { display: flex; flex-direction: column; gap: .75rem; }
+  .cut-row { display: flex; flex-direction: column; gap: .3rem; }
+  .cut-label { font-size: .9rem; font-weight: 700; }
+  .cut-bars { display: flex; height: 34px; border: 1px solid var(--rule-strong); }
+  .cut-keep { background: var(--bond); }
+  .cut-lost {
+    background: repeating-linear-gradient(135deg, transparent 0 6px, var(--rule-strong) 6px 7px);
+  }
+  .cut-cap { display: flex; justify-content: space-between; font-size: .82rem; color: var(--ink-soft); }
+  .cut-cap b { color: var(--bond); }
+
+  /* ---------- nisa box ---------- */
+  .boxes { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .boxes { grid-template-columns: repeat(3, 1fr); } }
+  .box { border: 1px solid var(--rule); background: var(--paper-card); padding: 1rem; display: flex; flex-direction: column; gap: .6rem; }
+  .box .amt { font-weight: 700; font-size: 1rem; font-variant-numeric: tabular-nums; }
+  .box-viz { display: flex; height: 46px; border: 1.5px solid var(--rule-strong); }
+  .box-in { background: var(--seal); }
+  .box-out { background: var(--bank-soft); }
+  .box-cap { font-size: .84rem; color: var(--ink-soft); line-height: 1.65; }
+  .box-cap b { color: var(--seal); }
+
+  /* ---------- callout ---------- */
+  .callout {
+    background: var(--warn-bg);
+    border-left: 4px solid var(--warn-rule);
+    padding: 1rem 1.1rem;
+    display: flex; flex-direction: column; gap: .5rem;
+    font-size: .93rem; line-height: 1.75;
+  }
+  .callout b { font-weight: 700; }
+
+  /* ---------- verdict ---------- */
+  .verdict { display: grid; gap: 1rem; grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .verdict { grid-template-columns: 1fr 1fr; } }
+  .vcard { border: 1px solid var(--rule); background: var(--paper-card); padding: 1.15rem; display: flex; flex-direction: column; gap: .55rem; }
+  .vcard h3 { font-family: var(--serif); font-size: 1.15rem; }
+  .vcard .tag { font-size: .74rem; letter-spacing: .14em; font-weight: 700; color: var(--ink-faint); }
+  .vcard ul { margin: 0; padding-left: 1.1rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.75; }
+  .vcard.pick { border-color: var(--bond); border-top: 3px solid var(--bond); }
+
+  ul.plain { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: .5rem; }
+  ul.plain li { line-height: 1.75; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.25rem;
+    font-size: .82rem; color: var(--ink-faint); line-height: 1.8;
+    display: flex; flex-direction: column; gap: .5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .bar-fill, .cut-keep, .cut-lost, .box-in { animation: grow .8s cubic-bezier(.2,.7,.3,1) both; }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+    .bar-fill, .cut-keep, .cut-lost, .box-in { transform-origin: left center; }
+  }
+</style>
+
+<div class="wrap">
+
+  <header class="masthead">
+    <span class="stamp">個人向け国債</span>
+    <h1>国債と銀行預金、<br>どっちがお金が増える？</h1>
+    <p class="lede">2026年8月に募集している個人向け国債で計算しました。専門用語は使っていません。</p>
+    <p class="asof">試算日：2026年8月5日</p>
+  </header>
+
+  <!-- ============ 1. 大前提 ============ -->
+  <section>
+    <h2>まず、これだけ知っておけば大丈夫</h2>
+    <div class="basics">
+      <div class="basic">
+        <span class="k">その一</span>
+        <span class="t">預けたお金は<br>減りません</span>
+        <span class="d">国債も銀行預金も、預けた金額はそのまま戻ってきます。株のように値下がりして損をすることはありません。</span>
+      </div>
+      <div class="basic">
+        <span class="k">その二</span>
+        <span class="t">増えるのは<br>「利息」だけ</span>
+        <span class="d">このページの数字は、すべて<b>利息の合計</b>です。500万円を預けたら「500万円＋この金額」が戻ってくる、という意味です。</span>
+      </div>
+      <div class="basic">
+        <span class="k">その三</span>
+        <span class="t">利息からは<br>2割引かれます</span>
+        <span class="d">利息には20.315%の税金がかかり、自動で差し引かれます。このページの数字は<b>すべて差し引いたあとの手取り</b>です。</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. メイン比較 ============ -->
+  <section>
+    <h2>1,000万円を5年間置いたら、いくら増える？</h2>
+    <p class="note">同じ1,000万円を、5年間そのまま置いておいたときにもらえる利息の合計（税引き後）です。</p>
+
+    <div class="rule-box">
+      <span class="hd">計算のしかたは、どれも同じ</span>
+      預けるお金 <span class="op">×</span> 利率 <span class="op">×</span> 年数 <span class="op">=</span> 税金を引く前の利息<br>
+      税金を引く前の利息 <span class="op">×</span> <b>0.79685</b> <span class="op">=</span> 手取り
+      <p class="note" style="margin-top:.4rem">※ 0.79685 は「1 − 20.315%」。つまり2割ちょっと引かれた残り、という意味です。</p>
+    </div>
+
+    <div class="chart">
+      <div class="bar-row">
+        <div class="bar-head">
+          <span class="bar-name">銀行の定期預金<span class="rate">大手銀行 0.50%</span></span>
+          <span class="bar-val">199,213円</span>
+        </div>
+        <div class="bar-track"><span class="bar-fill bank" style="width:20.7%"></span></div>
+        <div class="calc">1,000万 <span class="op">×</span> 0.50% <span class="op">×</span> 5年 <span class="op">=</span> 250,000円 <span class="op">→</span> 税金 50,788円 <span class="op">→</span> <b>199,213円</b></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-head">
+          <span class="bar-name">ネット銀行の定期預金<span class="rate">1.70%</span></span>
+          <span class="bar-val">677,322円</span>
+        </div>
+        <div class="bar-track"><span class="bar-fill bank" style="width:70.3%"></span></div>
+        <div class="calc">1,000万 <span class="op">×</span> 1.70% <span class="op">×</span> 5年 <span class="op">=</span> 850,000円 <span class="op">→</span> 税金 172,678円 <span class="op">→</span> <b>677,322円</b></div>
+      </div>
+
+      <div class="bar-row">
+        <div class="bar-head">
+          <span class="bar-name">国債（固定5年）<span class="rate">2.06%</span></span>
+          <span class="bar-val">820,756円</span>
+        </div>
+        <div class="bar-track"><span class="bar-fill bond" style="width:85.2%"></span></div>
+        <div class="calc">1,000万 <span class="op">×</span> 2.06% <span class="op">×</span> 5年 <span class="op">=</span> 1,030,000円 <span class="op">→</span> 税金 209,244円 <span class="op">→</span> <b>820,756円</b></div>
+      </div>
+
+      <div class="bar-row hero">
+        <div class="bar-head">
+          <span class="bar-name">国債＋NISA<span class="rate">※まだ実現していません</span></span>
+          <span class="bar-val">963,042円</span>
+        </div>
+        <div class="bar-track"><span class="bar-fill nisa" style="width:100%"></span></div>
+        <div class="calc">1,000万 <span class="op">×</span> 2.06% <span class="op">×</span> 5年 <span class="op">=</span> 1,030,000円 <span class="op">→</span> 税金 66,958円 <span class="op">→</span> <b>963,042円</b></div>
+      </div>
+    </div>
+
+    <div class="rule-box">
+      <span class="hd">NISAの税金だけ、なぜ半端な数字なのか</span>
+      NISAは1年に240万円までしか入れられないため、<b>入りきらなかった分には税金がかかります</b>。年を追うごとに非課税の割合が増えていきます。
+      <div class="calc calc-steps" style="margin-top:.55rem">
+        <span>1年目　NISA 240万／課税 760万 <span class="op">→</span> 税金 31,806円</span>
+        <span>2年目　NISA 480万／課税 520万 <span class="op">→</span> 税金 21,761円</span>
+        <span>3年目　NISA 720万／課税 280万 <span class="op">→</span> 税金 11,718円</span>
+        <span>4年目　NISA 960万／課税 &nbsp;40万 <span class="op">→</span> 税金 &nbsp;1,674円</span>
+        <span>5年目　NISA 1,000万／課税 0円 <span class="op">→</span> 税金 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;0円</span>
+        <span style="border-top:1px solid var(--rule); padding-top:.25rem; margin-top:.2rem">合計 <b>66,958円</b>（全額課税なら209,244円だったので、<b>142,286円</b>の節税）</span>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><i class="swatch bank"></i>銀行預金</span>
+      <span><i class="swatch bond"></i>国債（いまの制度）</span>
+      <span><i class="swatch nisa"></i>国債＋NISA（もし実現したら）</span>
+    </div>
+
+    <div class="callout">
+      <p><b>いちばん大事なのはここ。</b>大手銀行の定期預金（199,213円）を国債（820,756円）に変えるだけで、<b>約62万円</b>の差がつきます。一方、NISAが使えるようになって増える分は<b>約14万円</b>。</p>
+      <p class="calc">預金 <span class="op">→</span> 国債： 820,756 <span class="op">−</span> 199,213 <span class="op">=</span> <b>621,543円</b><br>
+      国債 <span class="op">→</span> 国債＋NISA： 963,042 <span class="op">−</span> 820,756 <span class="op">=</span> <b>142,286円</b><br>
+      621,543 <span class="op">÷</span> 142,286 <span class="op">=</span> <b>4.4倍</b></p>
+      <p>つまり <b>「NISAになるのを待つ」より「いま商品を変える」ほうが、4倍以上効きます。</b></p>
+    </div>
+  </section>
+
+  <!-- ============ 3. 金額別・期間別 ============ -->
+  <section>
+    <h2>金額と期間で、ぜんぶ並べると</h2>
+    <p class="swipe">← 表は横にスワイプできます</p>
+    <p class="calc">計算例）500万 <span class="op">×</span> 1.71% <span class="op">×</span> 3年 <span class="op">=</span> 256,500円 <span class="op">×</span> 0.79685 <span class="op">=</span> <b>204,392円</b></p>
+
+    <div class="scroll">
+      <table>
+        <caption>3年間 置いた場合 <span class="sub">／ 手取りの利息</span></caption>
+        <thead>
+          <tr><th scope="col" style="text-align:left">預けるお金</th><th scope="col">500万円</th><th scope="col">1,000万円</th><th scope="col">2,000万円</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">大手銀行の定期 0.50%</th><td>59,764</td><td>119,528</td><td>239,055</td></tr>
+          <tr><th scope="row">ネット銀行の定期 1.62%</th><td>193,635</td><td>387,269</td><td>774,538</td></tr>
+          <tr class="is-bond"><th scope="row">国債 固定3年 1.71%</th><td>204,392</td><td>408,784</td><td>817,568</td></tr>
+          <tr class="is-nisa"><th scope="row">国債＋NISA（もし実現したら）</th><td>246,773</td><td>458,808</td><td>867,592</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="calc">計算例）500万 <span class="op">×</span> 2.06% <span class="op">×</span> 5年 <span class="op">=</span> 515,000円 <span class="op">×</span> 0.79685 <span class="op">=</span> <b>410,378円</b></p>
+
+    <div class="scroll">
+      <table>
+        <caption>5年間 置いた場合 <span class="sub">／ 手取りの利息</span></caption>
+        <thead>
+          <tr><th scope="col" style="text-align:left">預けるお金</th><th scope="col">500万円</th><th scope="col">1,000万円</th><th scope="col">2,000万円</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">大手銀行の定期 0.50%</th><td>99,606</td><td>199,213</td><td>398,425</td></tr>
+          <tr><th scope="row">ネット銀行の定期 1.70%</th><td>338,661</td><td>677,322</td><td>1,354,645</td></tr>
+          <tr class="is-bond"><th scope="row">国債 固定5年 2.06%</th><td>410,378</td><td>820,756</td><td>1,641,511</td></tr>
+          <tr class="is-nisa"><th scope="row">国債＋NISA（もし実現したら）</th><td>503,282</td><td>963,042</td><td>1,792,167</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="calc">計算例）500万 <span class="op">×</span> 1.87% <span class="op">×</span> 10年 <span class="op">=</span> 935,000円 <span class="op">×</span> 0.79685 <span class="op">=</span> <b>745,055円</b></p>
+
+    <div class="scroll">
+      <table>
+        <caption>10年間 置いた場合 <span class="sub">／ 手取りの利息・金利が今のままと仮定</span></caption>
+        <thead>
+          <tr><th scope="col" style="text-align:left">預けるお金</th><th scope="col">500万円</th><th scope="col">1,000万円</th><th scope="col">2,000万円</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">大手銀行の定期 0.50%</th><td>199,213</td><td>398,425</td><td>796,850</td></tr>
+          <tr><th scope="row">ネット銀行の定期 1.20%</th><td>478,110</td><td>956,220</td><td>1,912,440</td></tr>
+          <tr class="is-bond"><th scope="row">国債 変動10年 1.87%</th><td>745,055</td><td>1,490,110</td><td>2,980,219</td></tr>
+          <tr class="is-nisa"><th scope="row">国債＋NISA（もし実現したら）</th><td>924,363</td><td>1,809,218</td><td>3,344,914</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout">
+      <p><b>10年の表が大きく見えるのは、単に期間が2倍だからです。</b>だまされないように、1年あたりに直してみます（1,000万円・手取り）。</p>
+    </div>
+
+    <p class="calc">計算例）1,000万 <span class="op">×</span> 2.06% <span class="op">×</span> 0.79685 <span class="op">=</span> <b>164,151円</b>（年数をかけないだけ）</p>
+
+    <div class="scroll">
+      <table>
+        <caption>1年あたりに直すと <span class="sub">／ 1,000万円・手取り</span></caption>
+        <thead>
+          <tr><th scope="col" style="text-align:left">商品</th><th scope="col">1年でもらえる利息</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">大手銀行の定期 0.50%</th><td>39,843円</td></tr>
+          <tr><th scope="row">国債 固定3年</th><td>136,261円</td></tr>
+          <tr><th scope="row">国債 変動10年</th><td>149,011円</td></tr>
+          <tr class="is-bond"><th scope="row">国債 固定5年 ← いちばん多い</th><td>164,151円</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ 4. なぜ10年が低い ============ -->
+  <section>
+    <h2>「10年のほうが長いのに、なぜ利率が低いの？」</h2>
+    <p>3つの商品は、利率の決め方がまったく違います。<b>固定はほぼ市場の金利どおり、変動10年だけ「66%」に削られます。</b></p>
+
+    <div class="cut">
+      <div class="cut-row">
+        <span class="cut-label">固定3年</span>
+        <div class="cut-bars">
+          <span class="cut-keep" style="width:60.4%"></span><span class="cut-lost" style="width:1.1%"></span><span style="width:38.5%"></span>
+        </div>
+        <div class="cut-cap"><span>市場の金利 1.74%</span><span>もらえるのは <b>1.71%</b></span></div>
+        <div class="calc">1.74% <span class="op">−</span> 0.03% <span class="op">=</span> <b>1.71%</b></div>
+      </div>
+
+      <div class="cut-row">
+        <span class="cut-label">固定5年</span>
+        <div class="cut-bars">
+          <span class="cut-keep" style="width:72.8%"></span><span class="cut-lost" style="width:1.8%"></span><span style="width:25.4%"></span>
+        </div>
+        <div class="cut-cap"><span>市場の金利 2.11%</span><span>もらえるのは <b>2.06%</b></span></div>
+        <div class="calc">2.11% <span class="op">−</span> 0.05% <span class="op">=</span> <b>2.06%</b></div>
+      </div>
+
+      <div class="cut-row">
+        <span class="cut-label">変動10年</span>
+        <div class="cut-bars">
+          <span class="cut-keep" style="width:66%"></span><span class="cut-lost" style="width:34%"></span>
+        </div>
+        <div class="cut-cap"><span>市場の金利 2.83%</span><span>もらえるのは <b>1.87%</b>（34%カット）</span></div>
+        <div class="calc">2.83% <span class="op">×</span> <b>0.66</b> <span class="op">=</span> <b>1.87%</b>　← ここだけ掛け算</div>
+      </div>
+    </div>
+    <p class="note">斜線の部分が差し引かれる分。市場では10年がいちばん高い（2.83%）のに、66%に削られるので固定5年に負けて見えます。</p>
+
+    <div class="callout">
+      <p><b>ではなぜ削られるのか。</b>変動10年には、固定にはない3つの「保険」がついているからです。</p>
+      <ul class="plain">
+        <li><b>金利が上がれば自動でついてくる</b>（半年ごとに見直し）。物価が上がっても取り残されません。</li>
+        <li><b>どんなに下がっても年0.05%は保証</b>されます。</li>
+        <li><b>1年経てば、損なしで途中解約できます。</b>10年しばられるわけではありません。</li>
+      </ul>
+      <p>この保険料が「34%カット」の正体です。</p>
+    </div>
+  </section>
+
+  <!-- ============ 5. どっちを選ぶ ============ -->
+  <section>
+    <h2>結局、固定5年と変動10年のどっち？</h2>
+    <div class="verdict">
+      <div class="vcard pick">
+        <span class="tag">いま有利</span>
+        <h3>固定5年（2.06%）</h3>
+        <ul>
+          <li>いまの高い金利を5年間ロックできる</li>
+          <li>1年あたりの利息がいちばん多い</li>
+          <li>金利が下がっても関係なし</li>
+          <li><b>弱点：</b>5年後に金利が下がっていたら、そこで打ち止め</li>
+        </ul>
+      </div>
+      <div class="vcard">
+        <span class="tag">上がれば逆転</span>
+        <h3>変動10年（いま1.87%）</h3>
+        <ul>
+          <li>金利が上がれば自動で増える</li>
+          <li>物価上昇への備えになる</li>
+          <li>10年間ずっと制度に乗ったまま</li>
+          <li><b>弱点：</b>66%に削られるぶん、上がらなければ負ける</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><b>逆転ラインは「あと0.29%」。</b>10年国債の金利が、今の2.83%から平均3.12%まで上がれば、変動10年が固定5年を追い越します。意外と小さい差です。</p>
+      <p class="calc">2.06% <span class="op">÷</span> 0.66 <span class="op">=</span> <b>3.12%</b>　（固定5年に並ぶのに必要な市場金利）<br>3.12% <span class="op">−</span> 2.83% <span class="op">=</span> <b>あと0.29%の上昇</b></p>
+      <p><b>そして、どちらか一方に決める必要はありません。</b>個人向け国債は毎月売り出されているので、「固定5年と変動10年を半分ずつ」「毎年少しずつ買う」という分け方ができます。金利の予想を当てにいかなくて済むので、いちばん無難です。</p>
+    </div>
+  </section>
+
+  <!-- ============ 6. NISA ============ -->
+  <section>
+    <h2>「国債もNISAに」の話は、どこまで本当？</h2>
+    <p><b>いまの時点では、NISAで国債は買えません。</b>ただし「そういう声が出ている」のは本当です。2026年7月10日に国民民主党が法案を提出し、財務大臣も前向きな発言をしました。実現するとしても<b>2027年以降</b>で、まだ決まっていません。</p>
+
+    <h3>もし実現しても、大金は全部は入りません</h3>
+    <p class="note">NISAには「1年で240万円まで、一生で1,200万円まで」という入れ物の大きさが決まっています。</p>
+
+    <div class="boxes">
+      <div class="box">
+        <span class="amt">500万円</span>
+        <div class="box-viz"><span class="box-in" style="width:100%"></span></div>
+        <span class="box-cap"><b>全部入る</b>（3年目で完了）<br>10年の節税額 約<b>18万円</b></span>
+        <span class="calc">240万 <span class="op">×</span> 3年 <span class="op">=</span> 720万 <span class="op">≧</span> 500万</span>
+      </div>
+      <div class="box">
+        <span class="amt">1,000万円</span>
+        <div class="box-viz"><span class="box-in" style="width:100%"></span></div>
+        <span class="box-cap"><b>全部入る</b>（5年目で完了）<br>10年の節税額 約<b>32万円</b></span>
+        <span class="calc">240万 <span class="op">×</span> 5年 <span class="op">=</span> 1,200万 <span class="op">≧</span> 1,000万</span>
+      </div>
+      <div class="box">
+        <span class="amt">2,000万円</span>
+        <div class="box-viz"><span class="box-in" style="width:60%"></span><span class="box-out" style="width:40%"></span></div>
+        <span class="box-cap"><b>1,200万円で打ち止め</b>。残り800万円はずっと課税されたまま<br>10年の節税額 約<b>36万円</b></span>
+        <span class="calc">2,000万 <span class="op">−</span> 1,200万 <span class="op">=</span> <b>800万が課税</b></span>
+      </div>
+    </div>
+
+    <div class="callout">
+      <p><b>お金が多い人ほど、NISAのおトク度は薄まります。</b>2,000万円だと節税額は元本の1.8%程度。国債NISAは、どちらかというと中くらいの金額の人に効く制度です。</p>
+    </div>
+  </section>
+
+  <!-- ============ 7. 注意 ============ -->
+  <section>
+    <h2>知っておきたい注意点</h2>
+    <ul class="plain">
+      <li><b>ネット銀行の高い金利は、ずっと続きません。</b>期間限定・新規のお客さま限定のキャンペーンが多く、満期を迎えると普通の低い金利に戻ります。</li>
+      <li><b>銀行が倒れたときに守られるのは1行あたり1,000万円まで。</b>2,000万円を預金にするなら最低2行に分ける必要があります。国債は国そのものが相手なので、この心配がありません。</li>
+      <li><b>国債は買ってから1年間は解約できません。</b>1年経てば解約できて、そのとき元本は減りませんが、直前2回分の利息が差し引かれます。すぐ使う予定のお金は入れないこと。</li>
+      <li><b>利息の税金は自動で引かれて終わりです。</b>確定申告は不要で、健康保険料や介護保険料が上がることもありません。ここは株の売却益と大きく違う、高齢の方にうれしい点です。</li>
+      <li><b>マンションの管理組合はまだ買えません。</b>個人向け国債を買えるのは今のところ個人だけ。管理組合などに広がるのは2027年1月発行分からの予定です。それまでは「新窓販国債」が選択肢になります。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>利率は2026年8月募集分（変動10年 1.87%／固定5年 2.06%／固定3年 1.71%）。預金金利は同時点の実勢。利息は年2回受け取りで再投資しない前提（単利）、税率20.315%で計算。変動10年は金利が今のまま続くと仮定した数字です。NISAの試算は「対象になったら」という仮定で、成長投資枠に毎年240万円ずつ移す前提で計算しています。</p>
+    <p>作成者はファイナンシャルプランナーの資格を持っていません。このページは事実の確認と計算のみで、購入の推奨ではありません。実際のお手続きは金融機関にご確認ください。</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
